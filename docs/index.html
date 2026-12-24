@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>81 ilin havası</title>
+<meta name="description" content="Türkiye'nin 81 ilinde günlük hava kalitesi. Her gün kendiliğinden güncellenir.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23257de0'/></svg>">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1 id="baslik"></h1>
+</header>
+
+<div class="kontrol">
+  <button id="oynat" type="button">Oynat</button>
+  <input id="gun" type="range" min="0" aria-label="Gün seç">
+  <output id="tarih" for="gun"></output>
+</div>
+
+<main>
+  <section class="harita">
+    <div class="kaydir"><svg id="harita" role="img" aria-label="81 ilin haritası. Değerler aşağıdaki tabloda da var."></svg></div>
+    <ul id="aciklama" aria-label="Renklerin anlamı, µg/m³"></ul>
+  </section>
+
+  <section class="il">
+    <label for="secim">Seçili il</label>
+    <select id="secim"></select>
+    <p id="ozet"></p>
+    <svg id="cizgi" role="img"></svg>
+  </section>
+
+  <section class="tablo">
+    <h2>Sıralama <span>en kirliden en temize</span></h2>
+    <div class="kaydir"><table><thead><tr><th>Sıra</th><th>İl</th><th>PM2.5</th></tr></thead><tbody id="satirlar"></tbody></table></div>
+  </section>
+</main>
+
+<footer>
+  Zehra Aydoğdu · <a href="https://github.com/zehraaydogdu/turkey-air-quality">Kodu GitHub'da</a><br>
+  Veri: <a href="https://open-meteo.com/">Open-Meteo</a> ve Copernicus CAMS (CC BY 4.0). Değerler bir hava modelinin tahminidir, istasyon ölçümü değildir.
+</footer>
+<div id="kutu" hidden></div>
+<script src="veri.js"></script>
+<script src="sayfa.js"></script>
+</body>
+</html>
