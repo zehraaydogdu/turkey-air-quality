@@ -86,8 +86,4 @@ WHERE asti
 
 Art arda gelen günlerde tarih de sıra numarası da birer artar. İkisinin farkı bu yüzden aynı kalır ve o günler aynı gruba düşer. Geriye grupları saymak kalıyor.
 
-## Bilinmesi gereken
-
-Değerler Copernicus CAMS hava modelinin **tahminidir**, istasyon ölçümü değildir. Her il için tek noktaya bakar, mahalleler arasındaki farkı göstermez.
-
 Veri: [Open-Meteo](https://open-meteo.com/) ve Copernicus CAMS, CC BY 4.0. Kod: [MIT](LICENSE).
