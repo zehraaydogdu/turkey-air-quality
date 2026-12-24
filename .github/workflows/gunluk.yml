@@ -3,15 +3,26 @@ name: Günlük hava verisi
 on:
   schedule:
     - cron: "0 5 * * *" # her gün Türkiye saatiyle 08.00
+  push:
+    branches: [main] # kod değişince de sayfa yenilenir
   workflow_dispatch: # Actions sekmesinden elle de çalıştırılabilir
 
 permissions:
-  contents: write
+  contents: write # yeni veriyi repoya kaydetmek için
+  pages: write # sayfayı yayınlamak için
+  id-token: write
+
+concurrency: # iki çalışma çakışmasın, sırayla yapılsın
+  group: gunluk
+  cancel-in-progress: false
 
 jobs:
   guncelle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,3 +38,10 @@ jobs:
           git add veri docs/veri.js
           git diff --cached --quiet || git commit -m "Veri güncellendi: $(date +%F)"
           git push
+      - name: Sayfayı hazırla
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - name: Sayfayı yayınla
+        id: yayin
+        uses: actions/deploy-pages@v5
