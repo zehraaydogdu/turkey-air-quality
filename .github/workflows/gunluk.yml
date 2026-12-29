@@ -20,9 +20,6 @@ jobs:
   guncelle:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.yayin.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -42,6 +39,17 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+
+  yayinla:
+    needs: guncelle # önce veri işi başarıyla bitsin
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - name: Paketin listede görünmesini bekle
+        run: sleep 30 # yüklenen paket GitHub'ın listesine birkaç saniye geç düşebiliyor
       - name: Sayfayı yayınla
         id: yayin
         uses: actions/deploy-pages@v5
